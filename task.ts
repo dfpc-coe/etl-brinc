@@ -3,7 +3,7 @@ import { Type } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
 import type { Event } from '@tak-ps/etl';
 import { Feature } from '@tak-ps/node-cot'
-import ETL, { SchemaType, handler as internal, local, DataFlowType, InvocationType } from '@tak-ps/etl';
+import ETL, { SchemaType, handler as internal, local, DataFlowType, InvocationType, fetch } from '@tak-ps/etl';
 
 const InputSchema = Type.Object({
     'BRINC_OPAQUE_ID': Type.String({
@@ -92,7 +92,7 @@ export default class Task extends ETL {
 
         console.log('ok - requesting access token from Brinc LiveOps');
 
-        const tokenUrl = new URL(`/v1/${env.BRINC_OPAQUE_ID}/token`, 'https://api.brincdrones.com');
+        const tokenUrl = new URL(`/v1/${encodeURIComponent(env.BRINC_OPAQUE_ID)}/token`, 'https://api.brincdrones.com');
         const tokenBody = new URLSearchParams({
             client_id: env.BRINC_CLIENT_ID,
             client_secret: env.BRINC_CLIENT_SECRET,
@@ -119,7 +119,7 @@ export default class Task extends ETL {
 
         console.log('ok - listing drones from Brinc LiveOps');
 
-        const listUrl = new URL(`/v1/${env.BRINC_OPAQUE_ID}/devices/drones`, 'https://api.brincdrones.com');
+        const listUrl = new URL(`/v1/${encodeURIComponent(env.BRINC_OPAQUE_ID)}/devices/drones`, 'https://api.brincdrones.com');
         listUrl.searchParams.append('pageSize', '200');
 
         const deviceIds: string[] = [];
@@ -161,7 +161,7 @@ export default class Task extends ETL {
 
         console.log('ok - requesting telemetry for drones');
 
-        const telemetryUrl = new URL(`/v1/${env.BRINC_OPAQUE_ID}/devices/drones/telemetry`, 'https://api.brincdrones.com');
+        const telemetryUrl = new URL(`/v1/${encodeURIComponent(env.BRINC_OPAQUE_ID)}/devices/drones/telemetry`, 'https://api.brincdrones.com');
         for (const deviceId of deviceIds) {
             telemetryUrl.searchParams.append('deviceIds', deviceId);
         }
