@@ -3,6 +3,7 @@ import { Type } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
 import type { Event } from '@tak-ps/etl';
 import { Feature } from '@tak-ps/node-cot'
+import { mslToHae } from '@tak-ps/node-cot/geoid';
 import ETL, { SchemaType, handler as internal, local, DataFlowType, InvocationType, fetch } from '@tak-ps/etl';
 
 const InputSchema = Type.Object({
@@ -223,7 +224,12 @@ export default class Task extends ETL {
                 },
                 geometry: {
                     type: 'Point',
-                    coordinates: [drone.long, drone.lat, (drone.altMsl ?? 0) * 0.3048]
+                    coordinates: [
+                        drone.long,
+                        drone.lat,
+                        // ft MSL => m HAE
+                        typeof drone.altMsl === 'number' ? mslToHae(drone.long, drone.lat, drone.altMsl * 0.3048) : 0
+                    ]
                 }
             };
 

@@ -12,6 +12,10 @@
 
 ### Pending Release
 
+### v1.12.0
+
+- :bug: The feature height was the altitude above mean sea level - it is now converted to the height above the WGS84 ellipsoid that CoT expects
+
 ### v1.11.0
 
 - :rocket: Make requests through the `@tak-ps/etl` `fetch`, which checks every redirect and applies a request timeout
